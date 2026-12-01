@@ -10,9 +10,9 @@ for line in file:
     else:
         distribution[curInt] = 1
 
-highest = max(distribution.keys(), key = lambda x: distribution[x])
-distribution[highest] = 0
-second = max(distribution.keys(), key = lambda x: distribution[x])
-distribution[second] = 0
-third = max(distribution.keys(), key = lambda x: distribution[x])
-print(highest * second * third)
+lowest = min(distribution.keys(), key = lambda x: distribution[x])
+del distribution[lowest]
+second = min(distribution.keys(), key = lambda x: distribution[x])
+del distribution[second]
+third = min(distribution.keys(), key = lambda x: distribution[x])
+print(lowest * second * third)
