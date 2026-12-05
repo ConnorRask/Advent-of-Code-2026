@@ -1,4 +1,5 @@
 from fileReader import FileReader
+from sys import setrecursionlimit
 
 def addNum(curNum, button):
     return curNum * 10 + int(button[1])
@@ -32,23 +33,22 @@ def pressButton(curNum, button):
     else:
         return backspace(curNum)
 
+setrecursionlimit(10000)
+ans = set()
+total = 0
+    
+def applyButtons(num, buttons):
+    global ans
+    global total
+    if num > 9999 or num in ans:
+        return set()
+
+    ans.add(num)
+    total += num
+
+    for button in buttons:
+        applyButtons(pressButton(num, button), buttons)
+
 buttons = FileReader.readFile("Day5/buttons.txt").split(" ")
-
-num = 0
-save1 = 0
-save2 = 0
-options = set()
-options.add(0)
-
-for button1 in buttons:
-    save1 = pressButton(num, button1)
-    options.add(save1)
-
-    for button2 in buttons:
-        save2 = pressButton(save1, button2)
-        options.add(save2)
-
-        for button3 in buttons:
-            options.add(pressButton(save2, button3))
-
-print(sum(options))
+applyButtons(0, buttons)
+print(total)
